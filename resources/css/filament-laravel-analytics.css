@@ -1,0 +1,106 @@
+/*
+ * Styles for the Laravel Analytics widgets. Colours come from the CSS
+ * variables Filament sets for the panel's palette, so the widgets follow
+ * the panel's theme and dark mode without a build step.
+ */
+
+.fi-la-table {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+}
+
+.fi-la-table-header,
+.fi-la-table-row,
+.fi-la-table-empty {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0.75rem;
+}
+
+.fi-la-table-header {
+    border-radius: 0.5rem;
+    background-color: var(--gray-50);
+    color: var(--gray-500);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.dark .fi-la-table-header {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--gray-400);
+}
+
+.fi-la-table-body {
+    margin-top: 0.25rem;
+    max-height: 16rem;
+    overflow-y: auto;
+}
+
+.fi-la-table-row {
+    border-radius: 0.5rem;
+}
+
+.fi-la-table-row + .fi-la-table-row {
+    border-top: 1px solid var(--gray-200);
+    border-radius: 0 0 0.5rem 0.5rem;
+}
+
+.dark .fi-la-table-row + .fi-la-table-row {
+    border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.fi-la-table-row:hover {
+    background-color: var(--gray-50);
+}
+
+.dark .fi-la-table-row:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.fi-la-table-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    color: var(--gray-950);
+}
+
+.dark .fi-la-table-label {
+    color: #fff;
+}
+
+.fi-la-table-label > a,
+.fi-la-table-label > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fi-la-table-label > a:hover {
+    text-decoration: underline;
+}
+
+.fi-la-table-icon {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+}
+
+.fi-la-table-users {
+    flex: none;
+    color: var(--gray-500);
+}
+
+.dark .fi-la-table-users {
+    color: var(--gray-400);
+}
+
+.fi-la-table-empty {
+    color: var(--gray-500);
+}

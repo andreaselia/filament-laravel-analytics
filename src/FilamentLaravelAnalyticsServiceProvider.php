@@ -2,21 +2,26 @@
 
 namespace AndreasElia\FilamentLaravelAnalytics;
 
-use Filament\PluginServiceProvider;
+use Filament\Support\Assets\Css;
+use Filament\Support\Facades\FilamentAsset;
 use Spatie\LaravelPackageTools\Package;
+use Spatie\LaravelPackageTools\PackageServiceProvider;
 
-class FilamentLaravelAnalyticsServiceProvider extends PluginServiceProvider
+class FilamentLaravelAnalyticsServiceProvider extends PackageServiceProvider
 {
-    protected array $widgets = [
-        Widgets\PagesWidget::class,
-        Widgets\SourcesWidget::class,
-        Widgets\UsersWidget::class,
-        Widgets\DevicesWidget::class,
-    ];
+    public static string $name = 'filament-laravel-analytics';
 
     public function configurePackage(Package $package): void
     {
-        $package->name('filament-laravel-analytics')
+        $package
+            ->name(static::$name)
             ->hasViews('filament-laravel-analytics');
+    }
+
+    public function packageBooted(): void
+    {
+        FilamentAsset::register([
+            Css::make('filament-laravel-analytics', __DIR__.'/../resources/css/filament-laravel-analytics.css'),
+        ], 'andreaselia/filament-laravel-analytics');
     }
 }

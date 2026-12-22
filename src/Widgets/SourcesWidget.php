@@ -3,29 +3,31 @@
 namespace AndreasElia\FilamentLaravelAnalytics\Widgets;
 
 use AndreasElia\Analytics\Models\PageView;
-use AndreasElia\FilamentLaravelAnalytics\Traits\HasFilters;
-use Filament\Widgets\Widget;
-use Illuminate\Support\Facades\DB;
 
-class SourcesWidget extends Widget
+class SourcesWidget extends AnalyticsWidget
 {
-    use HasFilters;
-
-    protected static string $view = 'filament-laravel-analytics::widgets.widget';
-    public static string $heading = 'Sources';
-    public static string $tableHeader = 'Page';
-    public string $field = 'page';
-    public string $filter = 'today';
-
-    protected function getViewData(): array
+    protected function column(): string
     {
-        return [
-            'items' => PageView::query()
-                                ->scopes(['filter' => [$this->filter]])
-                                ->select('source as page', DB::raw('count(*) as users'))
-                                ->whereNotNull('source')
-                                ->groupBy('source')
-                                ->get(),
-        ];
+        return 'source';
+    }
+
+    protected function heading(): string
+    {
+        return __('Sources');
+    }
+
+    protected function columnHeading(): string
+    {
+        return __('Source');
+    }
+
+    protected function url(PageView $row): ?string
+    {
+        return 'https://'.$row->label;
+    }
+
+    protected function icon(PageView $row): ?string
+    {
+        return 'https://www.google.com/s2/favicons?domain='.urlencode($row->label).'&sz=32';
     }
 }

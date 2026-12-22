@@ -3,28 +3,26 @@
 namespace AndreasElia\FilamentLaravelAnalytics\Widgets;
 
 use AndreasElia\Analytics\Models\PageView;
-use AndreasElia\FilamentLaravelAnalytics\Traits\HasFilters;
-use Filament\Widgets\Widget;
-use Illuminate\Support\Facades\DB;
 
-class DevicesWidget extends Widget
+class DevicesWidget extends AnalyticsWidget
 {
-    use HasFilters;
-
-    protected static string $view = 'filament-laravel-analytics::widgets.widget';
-    public static string $heading = 'Devices';
-    public static string $tableHeader = 'Type';
-    public string $field = 'type';
-    public string $filter = 'today';
-
-    protected function getViewData(): array
+    protected function column(): string
     {
-        return [
-            'items' => PageView::query()
-                               ->scopes(['filter' => [$this->filter]])
-                               ->select('device as type', DB::raw('count(*) as users'))
-                               ->groupBy('type')
-                               ->get(),
-        ];
+        return 'device';
+    }
+
+    protected function heading(): string
+    {
+        return __('Devices');
+    }
+
+    protected function columnHeading(): string
+    {
+        return __('Type');
+    }
+
+    protected function label(PageView $row): string
+    {
+        return ucfirst((string) $row->label);
     }
 }
