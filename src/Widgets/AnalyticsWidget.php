@@ -62,6 +62,7 @@ abstract class AnalyticsWidget extends Widget
         return PageView::query()
             ->filter($this->period())
             ->whereNotNull($column)
+            ->where($column, '!=', '')
             ->select($column.' as label', DB::raw('count(*) as users'))
             ->groupBy($column)
             ->orderByDesc('users')
