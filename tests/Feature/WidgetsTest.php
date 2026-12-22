@@ -108,6 +108,16 @@ class WidgetsTest extends TestCase
     }
 
     #[Test]
+    public function rows_without_a_value_are_left_out(): void
+    {
+        $this->pageView(['uri' => '/about', 'country' => '', 'device' => 'desktop']);
+        $this->pageView(['uri' => '/about', 'country' => null, 'device' => null]);
+
+        $this->assertSame(2, substr_count(Livewire::test(UsersWidget::class)->html(), 'fi-la-table-row"'));
+        $this->assertSame(2, substr_count(Livewire::test(DevicesWidget::class)->html(), 'fi-la-table-row"'));
+    }
+
+    #[Test]
     public function an_empty_period_says_so(): void
     {
         PageView::query()->delete();
